@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenon marka ajansı</title>
+<meta name="description" content="Zenon bir marka ajansı. Strateji, kimlik, ambalaj, dijital ve kampanya işlerini tek ekiple yapıyoruz.">
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+<style>
+/* renkler logodan: lacivert ve mercan. --cta, beyaz yazı okunsun diye mercanın bir ton koyusu */
+:root{color-scheme:light;--navy:#2f5570;--deep:#1d3a4d;--coral:#f04349;--cta:#d9333b;--pale:#f1f5f8;--line:#d5e0e7;--soft:#4c6779;--head:Outfit,"Century Gothic",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--deep);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul{margin:0}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(36px,4.3vw,56px)}
+h2{font-size:clamp(28px,3vw,38px)}
+h3{font-size:22px}
+p{max-width:58ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(56px,7vw,96px)}
+.pale{background:var(--pale)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:32px 6vw;align-items:start}
+.small{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--deep)}
+.btn.cta{background:var(--cta)}.btn.cta:hover{background:#b9262e}
+.btn.alt{background:var(--pale);color:var(--deep)}.btn.alt:hover{background:var(--line)}
+
+/* üst menü */
+.nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{margin-right:auto;display:block;padding:6px 0}
+.logo svg{display:block;height:40px;width:auto}
+.nav nav{display:flex;align-items:center;gap:32px}
+.nav nav a:not(.btn){text-decoration:none;font-weight:500;padding:12px 0}
+.nav nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px}
+.nav .btn{min-height:44px;padding:0 20px}
+#menu{display:none}
+@media(max-width:860px){
+#menu{display:inline-flex}
+.nav nav{display:none;position:absolute;inset:72px 0 auto;background:#fff;padding:8px max(20px,4vw) 24px;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}
+.nav.open nav{display:flex}
+.nav nav a:not(.btn){font-size:19px}
+.nav nav .btn{margin-top:12px;min-height:48px}
+}
+
+/* açılış */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 5vw;align-items:center;padding-block:clamp(28px,4vw,56px) clamp(24px,3vw,40px)}
+.hero p{font-size:clamp(17px,1.5vw,20px);margin-top:20px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.art{display:block;width:100%;height:clamp(240px,56vh,520px);border-radius:20px;background:#e6eef3}
+@media(max-width:860px){.hero,.split{grid-template-columns:minmax(0,1fr)}.art{height:clamp(220px,46vw,360px)}}
+
+/* işler */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+.chips button,.states button{border:0;border-radius:12px;background:var(--pale);font-weight:500;transition:background .2s}
+.chips button{min-height:44px;padding:0 18px}
+.chips button:not([aria-pressed=true]):hover,.states button:not([aria-pressed=true]):hover{background:var(--line)}
+.chips [aria-pressed=true],.states [aria-pressed=true]{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 24px;align-items:start}
+.card{display:block;border:0;padding:0;background:none;text-align:left}
+.cover{display:block;overflow:hidden;border-radius:16px;aspect-ratio:4/3}
+.cover svg{display:block;width:100%;height:100%}
+.card b{display:block;font:600 21px/1.2 var(--head);margin:16px 0 4px}
+.card .t{display:block;line-height:1.5;color:var(--soft)}
+.card:hover b{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:20px;padding:0;color:var(--deep);background:#fff;overflow:auto}
+dialog::backdrop{background:rgb(29 58 77/.7)}
+dialog .cover{border-radius:0;aspect-ratio:auto;height:clamp(200px,48vh,380px)}
+dialog .txt{padding:clamp(20px,3.4vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+dialog .txt>*{grid-column:1/-1}
+dialog .txt>div{grid-column:auto}
+dialog h3{font-size:28px;margin-bottom:6px}
+dialog h4{margin:0 0 4px;font-size:16px}
+#kapat{background:#fff;color:var(--deep);position:sticky;top:12px;float:right;z-index:1;margin:12px 12px -60px 0}
+#kapat:hover{background:var(--line)}
+@media(max-width:600px){dialog .txt>div{grid-column:1/-1}}
+
+/* hizmetler */
+.svc{list-style:none;padding:0}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:6px 32px;padding-block:24px;border-top:1px solid var(--line)}
+.svc li:first-child{border-top:0;padding-top:4px}
+.svc .small{margin-top:6px}
+@media(min-width:861px){#hizmetler h2{position:sticky;top:112px}}
+@media(max-width:600px){.svc li{grid-template-columns:minmax(0,1fr)}}
+
+/* nasıl çalışıyoruz */
+.states{display:grid;gap:8px;margin-top:24px}
+.states button{min-height:52px;text-align:left;padding:8px 18px}
+.res{background:var(--pale);border-radius:20px;padding:clamp(22px,3.4vw,44px)}
+.res h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:10px}
+.res .btn{margin-top:28px}
+.bars{display:grid;gap:12px;margin-top:28px}
+.bars div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center}
+.bars i{height:16px;width:var(--v);border-radius:8px;background:var(--navy);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bars div:first-child i{background:var(--coral)}
+.bars div:first-child{font-weight:600}
+@media(min-width:861px){#nasil .split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+
+/* iletişim */
+.navyb{background:var(--navy);color:#fff}
+.navyb :focus-visible{outline-color:#fff}
+.navyb h2+p{margin-top:16px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+label{display:grid;gap:6px;font-weight:500}
+form input,form select{appearance:none;width:100%;height:52px;border:0;border-radius:12px;background:#fff;color:var(--deep);padding:0 16px;font-weight:400}
+form select{cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%232f5570' stroke-width='3'/%3E%3C/svg%3E") right 16px center/14px no-repeat}
+.navyb .btn{background:#fff;color:var(--deep)}.navyb .btn:hover{background:var(--line)}
+form .btn{justify-self:start;margin-top:6px}
+.navyb .out .btn{background:var(--navy);color:#fff}.navyb .out .btn:hover{background:var(--deep)}
+.out{margin-top:24px;background:#fff;color:var(--deep);border-radius:16px;padding:22px 24px;display:grid;gap:14px;justify-items:start}
+.out p{white-space:pre-line;overflow-wrap:anywhere}
+.out[hidden]{display:none}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;padding-block:28px}
+footer a{padding:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="zenon" fill="none" stroke-width="43"><g style="stroke:var(--zen,#2f5570)"><path d="M25 109.500H145L45 270.500H160" stroke-linejoin="round"/><path d="M353.800 148.900A84 84 0 1 0 360.500 207.300"/><path d="M204 201L360 120A105.500 105.500 0 0 1 380 156L223 235ZM339.500 202L384.400 191.600A105.500 105.500 0 0 1 381.400 212.600L345 210Z" stroke="none" style="fill:var(--zen,#2f5570)"/><path d="M419.500 292V169a66 66 0 0 1 132 0V292"/></g><g stroke="#f04349"><circle cx="693" cy="187" r="84"/><path d="M836.500 292V169a66 66 0 0 1 132 0V292"/></g></g>
+  <g id="brand" fill="none" stroke-width="15" style="stroke:var(--brand,#29414e)"><path d="M643 304V366"/><circle cx="669" cy="366" r="26"/><path d="M717 399V366a24 24 0 0 1 20-24"/><circle cx="774" cy="366" r="26"/><path d="M800 366V399M828 399V361a19 19 0 0 1 38 0V399"/><circle cx="909" cy="366" r="26"/><path d="M935 304V366"/></g>
+</defs></svg>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#ust" aria-label="Zenon Brand, sayfanın başı"><svg viewBox="22 78 970 324" aria-hidden="true"><use href="#zenon"/><use href="#brand"/></svg></a>
+  <button class="btn alt" id="menu" aria-expanded="false" aria-controls="links">Menü</button>
+  <nav id="links" aria-label="Ana menü"><a href="#isler">İşler</a><a href="#hizmetler">Hizmetler</a><a href="#nasil">Nasıl çalışıyoruz</a><a class="btn" href="#iletisim">Proje konuşalım</a></nav>
+</div></header>
+
+<main id="ust">
+<section class="wrap hero">
+  <div>
+    <h1>Markanızın neye ihtiyacı varsa onu büyütürüz.</h1>
+    <p>Zenon bir marka ajansı. Strateji, kimlik, ambalaj, dijital ve kampanya işlerini tek ekiple yapıyor, markanızın en çok ihtiyaç duyduğundan başlıyoruz.</p>
+    <div class="acts"><a class="btn cta" href="#iletisim">Proje konuşalım</a><a class="btn alt" href="#isler">İşlere bak</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 640 520" aria-hidden="true">
+    <g transform="translate(-14 -6) rotate(-10 320 260)">
+      <path d="M150 300L486 300 560 372 224 372Z" fill="#d3e0e8"/>
+      <rect x="150" y="104" width="336" height="204" rx="10" fill="#2f5570"/>
+      <path d="M160 104H476a10 10 0 0 1 10 10v3H150v-3a10 10 0 0 1 10-10Z" fill="#5b8099"/>
+      <svg x="186" y="136" width="96" height="32" viewBox="22 78 970 324" style="--zen:#fff;--brand:#fff"><use href="#zenon"/><use href="#brand"/></svg>
+      <path d="M182 436L518 436 580 496 244 496Z" fill="#cddbe4"/>
+      <rect x="182" y="238" width="336" height="204" rx="10" fill="#fff"/>
+      <path d="M182 432v0a10 10 0 0 0 10 10H508a10 10 0 0 0 10-10v-3H182Z" fill="#b9cad5"/>
+      <svg x="255" y="304" width="190" height="64" viewBox="22 78 970 324"><use href="#zenon"/><use href="#brand"/></svg>
+    </g>
+  </svg>
+</section>
+
+<section class="band" id="isler"><div class="wrap">
+  <h2>İşler</h2>
+  <div class="chips" id="hizmet" role="group" aria-label="Hizmete göre süz"></div>
+  <div class="grid" id="grid"></div>
+  <p class="small" style="margin-top:32px">Buradaki markalar kurmaca konsept çalışmalardır.</p>
+</div></section>
+
+<section class="band pale" id="hizmetler"><div class="wrap split">
+  <h2>Beş iş, tek ekip</h2>
+  <ul class="svc" id="svc"></ul>
+</div></section>
+
+<section class="band" id="nasil"><div class="wrap split">
+  <div>
+    <h2>Her markaya aynı reçeteyi yazmıyoruz</h2>
+    <p style="margin-top:16px">Markanızın bugünkü durumunu seçin, işe nereden başlayacağımızı görün.</p>
+    <div class="states" id="states" role="group" aria-label="Markanızın durumu"></div>
+  </div>
+  <div class="res">
+    <div aria-live="polite"><h3 id="ilk"></h3><p id="neden"></p></div>
+    <div class="bars" id="bars" role="img"></div>
+    <p class="small" style="margin-top:20px">Kesin planı ilk görüşmeden sonra çıkarırız.</p>
+    <a class="btn" id="konus" href="#iletisim">Bunu konuşalım</a>
+  </div>
+</div></section>
+
+<section class="band navyb" id="iletisim"><div class="wrap split">
+  <div><h2>Neye ihtiyacınız var?</h2><p>Kısaca yazın, konuşmaya oradan başlayalım.</p></div>
+  <div>
+    <form id="form">
+      <label>Adınız<input id="ad" autocomplete="name" required></label>
+      <label>Markanız<input id="marka" autocomplete="organization" required></label>
+      <label>Konu<select id="konu"><option>Strateji</option><option>Kimlik</option><option>Ambalaj</option><option>Dijital</option><option>Kampanya</option></select></label>
+      <label>E-posta veya telefon<input id="ulasim" required></label>
+      <button class="btn">Mesajı hazırla</button>
+    </form>
+    <div class="out" id="out" hidden><p id="msg"></p><button class="btn" id="copy" type="button">Metni kopyala</button><span class="small">Form henüz bir adrese bağlı değil, bu yüzden mesaj gönderilmedi.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#ust" aria-label="Zenon Brand, sayfanın başı"><svg viewBox="22 78 970 324" aria-hidden="true"><use href="#zenon"/><use href="#brand"/></svg></a>
+  <a href="#isler">İşler</a><a href="#hizmetler">Hizmetler</a><a href="#nasil">Nasıl çalışıyoruz</a><a href="#iletisim">İletişim</a>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgh"><button class="btn" id="kapat">Kapat</button><div id="dlgb"></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* ---------- içerik: metinleri buradan değiştirin ---------- */
+const HIZMET=[
+ ['Strateji','Müşterinizin neden sizi seçmesi gerektiğini bulup tek cümleye indiriyoruz.','Pazar ve rakip taraması, konumlandırma, isim bulma, marka mimarisi'],
+ ['Kimlik','Logodan yazı diline, markanızı uzaktan tanıtan sistemi çiziyoruz.','Logo ve sembol, renk ve tipografi, ses tonu, marka kılavuzu'],
+ ['Ambalaj','Rafta fark edilen, eline alanın geri bırakmadığı paketler tasarlıyoruz.','Paket sistemi, etiket, baskı takibi, raf malzemesi'],
+ ['Dijital','Markanızın ekranda da aynı marka olarak kalmasını sağlıyoruz.','Web sitesi, uygulama arayüzü, e-ticaret, sosyal medya şablonları'],
+ ['Kampanya','Tek bir fikri bulup filmden sokağa her yere taşıyoruz.','Kampanya fikri, film ve fotoğraf, açık hava, lansman planı']];
+/* sayılar HIZMET sırasıdır: 0 Strateji, 1 Kimlik, 2 Ambalaj, 3 Dijital, 4 Kampanya. İlk yazılan en uzun çubuk olur. */
+const DURUM=[
+ ['Sıfırdan başlıyorum',[0,1,3,2,4],'Önce kime ne söyleyeceğinizi netleştiririz. İsim, logo, site ve ambalaj bu kararın üzerine kurulur.'],
+ ['Tanınıyorum ama eskidim',[1,0,3,2,4],'Kimliği yeniler, insanların sizi tanıdığı parçaları koruruz. Neyin kalacağına strateji karar verir.'],
+ ['Rafta kayboluyorum',[2,1,0,4,3],'Rafta kimin yanında durduğunuza bakar, ambalajı ona göre çizeriz. Kimlik de ambalajla birlikte güçlenir.'],
+ ['İnternette zayıfım',[3,1,4,0,2],'Siteyi ve arayüzü öne alırız. Kimliği ekrana uyarlar, ardından ziyaretçi getirecek kampanyayı kurarız.'],
+ ['Yeni ürün çıkarıyorum',[4,2,3,0,1],'Tek bir lansman fikri buluruz. Ambalaj ve dijital o fikri taşır.']];
+const IS=[
+ {id:'kavruk',ad:'Kavruk',hiz:['strateji','kimlik','ambalaj'],t:'Kavurma derecesini paketin rengiyle anlatan bir kahve.',a:'Yeni bir kavurucu, birbirine benzeyen kraft paketlerin arasında kaybolmak istemiyordu.',f:'Çekirdek koyulaştıkça paket de koyulaşıyor. Rafa uzaktan bakan ne alacağını biliyor.'},
+ {id:'vira',ad:'Vira',hiz:['strateji','kimlik','dijital'],t:'Tekne kiralamayı taksi çağırmak kadar kısaltan bir uygulama.',a:'Tekne kiralamak telefon trafiği, kapora ve belirsizlik demekti.',f:'Bütün deneyim tek soruya indi: Saat kaçta açılıyoruz? Yelken, hem logo hem ilerleme çubuğu.'},
+ {id:'mesel',ad:'Mesel',hiz:['strateji','kimlik'],t:'Sırtları yan yana gelince resme dönüşen çocuk kitapları.',a:'Küçük bir yayınevinin kitapları rafta yalnızca sırtlarıyla görünüyordu.',f:'Her sırt büyük bir resmin parçası. Seri tamamlandıkça balina ortaya çıkıyor.'},
+ {id:'tane',ad:'Tane',hiz:['ambalaj','kampanya'],t:'İçindeki narı etiketinde sayan bir meyve suyu.',a:'Raftaki her şişe “doğal” diyordu, kimse kanıt göstermiyordu.',f:'Etiketteki tane sayısı, şişeye giren nar sayısı kadar. Kampanya da bu sayıyı büyüttü.'},
+ {id:'tunel',ad:'Tünel',hiz:['kimlik','kampanya'],t:'Perdeye doğru daralan kemerlerden bir sinema kimliği.',a:'Pasaj içindeki bağımsız sinemayı bilen seviyor, bilmeyen bulamıyordu.',f:'Pasajın kemerleri afişe, bilete ve yön tabelasına dönüştü. Hepsi ışığa doğru çağırıyor.'},
+ {id:'lodos',ad:'Lodos',hiz:['kimlik','dijital','kampanya'],t:'Rüzgârın o günkü hızına göre eğilen bir logo.',a:'Bir rüzgâr enerjisi girişimi, herkes gibi yaprak ve pervane kullanmak istemiyordu.',f:'Logonun çizgileri canlı rüzgâr verisiyle eğiliyor. Sakin günde dik, fırtınada yatık.'}];
+
+/* ---------- kapak çizimleri: hepsi logonun iki rengi ve tonlarıyla ---------- */
+const FT='font-family="Outfit,Century Gothic,sans-serif" font-weight="700"';
+const bag=(x,y,k,c,d,l,b)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-96 372l250 34 60-40-90-14z" fill="#b9cad5"/><path d="M-100 40C-94 150-108 280-112 380H112C108 280 94 150 100 40Z" fill="${c}"/><path d="M40 40C48 160 40 280 30 380H112C108 280 94 150 100 40Z" fill="${d}"/><path d="M-104 0H104V44H-104Z" fill="${d}"/><path d="M-104 0H104V9H-104Z" fill="${l}" opacity=".4"/><g transform="translate(-6 190) rotate(28)"><ellipse rx="46" ry="66" fill="${b}"/><path d="M4-66C-26-24 30 20-4 66" fill="none" stroke="${c}" stroke-width="11"/></g><text ${FT} x="-6" y="320" font-size="40" text-anchor="middle" fill="${l}">kavruk</text></g>`;
+const SPN=[[214,62,318,'#f04349'],[276,78,286,'#2f5570'],[354,54,330,'#7f9db0'],[408,84,300,'#1d3a4d'],[492,58,322,'#f58a8d'],[550,66,280,'#5b8099']];
+const drop=(x,y,r,s,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0-16C8-6 11 0 11 6A11 11 0 0 1-11 6C-11 0-8-6 0-16Z" fill="${c}"/>`;
+const ART={
+kavruk:()=>`<rect width="800" height="600" fill="#e6eef3"/><path d="M0 440H800V600H0Z" fill="#d3e0e8"/>${bag(248,134,.84,'#9db7c6','#86a3b5','#fff','#f04349')}${bag(556,134,.84,'#1d3a4d','#142b3a','#fff','#f04349')}${bag(400,104,1,'#4f7690','#416680','#fff','#f04349')}`,
+vira:()=>`<rect width="800" height="600" fill="#2f5570"/><path d="M400-40C250 160 210 380 60 640H800C640 480 480 260 400-40Z" fill="#294c65"/><path d="M362 446L540 492 584 180 500 154Z" fill="#203f55"/><g transform="translate(56 42) scale(.86) rotate(-9 400 300)"><rect x="296" y="102" width="208" height="396" rx="34" fill="#122632"/><rect x="296" y="102" width="8" height="396" rx="4" fill="#7f9db0"/><clipPath id="vp"><rect x="308" y="114" width="184" height="372" rx="24"/></clipPath><g clip-path="url(#vp)"><rect x="308" y="114" width="184" height="372" fill="#e6eef3"/><circle cx="452" cy="172" r="24" fill="#f58a8d"/><path d="M394 158C360 214 344 262 338 304H394Z" fill="#fff"/><path d="M402 178C424 222 440 266 446 304H402Z" fill="#fbd9d8"/><path d="M332 314H458C450 336 432 344 416 344H370C350 344 338 332 332 314Z" fill="#f04349"/><path d="M308 334C340 322 366 348 400 336S460 326 492 338V486H308Z" fill="#7f9db0"/><path d="M308 372C340 360 366 384 400 374S460 364 492 376V486H308Z" fill="#5b8099"/><rect x="322" y="398" width="156" height="74" rx="14" fill="#fff"/><text ${FT} x="336" y="428" font-size="22" fill="#1d3a4d">14.30</text><rect x="336" y="438" width="128" height="22" rx="11" fill="#d9333b"/><text ${FT} x="400" y="454" font-size="13" text-anchor="middle" fill="#fff">vira</text></g></g>`,
+mesel:()=>`<rect width="800" height="600" fill="#e6eef3"/><path d="M0 474H800V600H0Z" fill="#d3e0e8"/><path d="M616 474L700 474 640 240 616 214Z" fill="#cbdae3"/><clipPath id="ms">${SPN.map(([x,w,h])=>`<rect x="${x}" y="${474-h}" width="${w}" height="${h}"/>`).join('')}</clipPath>${SPN.map(([x,w,h,c])=>`<rect x="${x}" y="${474-h}" width="${w}" height="${h}" fill="${c}"/>`).join('')}<g clip-path="url(#ms)"><path d="M222 338C222 268 300 232 380 236C458 240 500 290 540 292C560 292 566 268 556 236C586 240 598 256 602 270C612 258 624 252 646 254C636 286 612 300 598 306C594 372 520 420 400 420C290 420 222 398 222 338Z" fill="#fff"/><path d="M226 356C300 392 470 398 584 338C560 394 490 420 400 420C300 420 236 402 226 356Z" fill="#dbe6ed"/><circle cx="292" cy="318" r="9" fill="#1d3a4d"/><path d="M330 214C320 190 300 186 288 196M334 214C342 184 366 180 378 194" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>${SPN.map(([x,w,h])=>`<rect x="${x+w-9}" y="${474-h}" width="9" height="${h}" fill="#1d3a4d" opacity=".2"/>`).join('')}${SPN.map(([x,w],i)=>`<text ${FT} x="${x+w/2-2}" y="458" font-size="26" text-anchor="middle" fill="#fff">${'mesel.'[i]||''}</text>`).join('')}`,
+tane:()=>`<rect width="800" height="600" fill="#fde9e8"/><path d="M0 452H800V600H0Z" fill="#fad8d7"/><path d="M340 484L560 484 700 420 480 420Z" fill="#f3bfbf"/><path d="M356 112H444V176C444 206 484 216 484 262V462C484 478 474 486 460 486H340C326 486 316 478 316 462V262C316 216 356 206 356 176Z" fill="#f04349"/><path d="M428 176V112H444V176C444 206 484 216 484 262V462C484 478 474 486 460 486H436C450 420 452 330 446 268C444 226 428 210 428 176Z" fill="#cf2f37"/><path d="M332 268C332 246 344 234 356 226V462H340C334 462 332 458 332 452Z" fill="#f9999c" opacity=".7"/><rect x="350" y="88" width="100" height="38" rx="5" fill="#2f5570"/><rect x="350" y="88" width="100" height="8" rx="4" fill="#5b8099"/><rect x="316" y="284" width="168" height="152" fill="#fff"/><path d="M446 284H484V436H446Z" fill="#e6eef3"/>${[0,1,2,3,4,5,6].map(i=>drop(340+(i%4)*36+(i>3?18:0),318+(i>3?34:0),[12,-20,30,-8,22,-30,6][i],1,'#f04349')).join('')}<text ${FT} x="398" y="418" font-size="42" text-anchor="middle" fill="#2f5570">tane</text><g transform="translate(590 412)"><ellipse cx="22" cy="62" rx="90" ry="16" fill="#f3bfbf"/><path d="M-14-70L-24-96 -6-86 0-104 8-86 26-96 16-70Z" fill="#cf2f37"/><circle r="74" fill="#f04349"/><circle r="62" fill="#fff"/>${[[0,-34],[26,-22],[34,6],[20,32],[-10,36],[-34,16],[-32,-14],[-8,-6],[10,8]].map(([x,y],i)=>drop(x,y,i*41,1.05,i%2?'#f04349':'#cf2f37')).join('')}</g>`,
+tunel:()=>{const c=['#2f5570','#1d3a4d','#5b8099','#1d3a4d','#9db7c6','#2f5570','#fff'];return `<rect width="800" height="600" fill="#1d3a4d"/>${[430,350,276,208,148,98,60].map((r,i)=>`<path d="M${400-r} 600V${340+i*8}A${r} ${r} 0 0 1 ${400+r} ${340+i*8}V600Z" fill="${c[i]}"/>`).join('')}<path d="M340 600L300 600 340 470H460L500 600Z" fill="#f04349"/><path d="M392 474L408 474 440 600H372Z" fill="#cf2f37"/><circle cx="400" cy="402" r="11" fill="#1d3a4d"/><path d="M386 420C388 414 412 414 414 420L418 452H410L408 480H402L400 456 398 480H392L390 452H382Z" fill="#1d3a4d"/><text ${FT} x="400" y="203" font-size="38" text-anchor="middle" fill="#fff">tünel</text>`},
+lodos:()=>`<rect width="800" height="600" fill="#e6eef3"/><path d="M0 500C160 440 300 470 420 486S680 500 800 440V600H0Z" fill="#d3e0e8"/><path d="M204 500L236 500 420 540 400 552Z" fill="#b9cad5"/><clipPath id="fl"><path d="M222 126C300 92 350 160 430 140S560 96 640 138C628 210 652 290 634 372C560 334 500 392 424 384S300 336 222 366Z"/></clipPath><g clip-path="url(#fl)"><rect x="200" y="80" width="460" height="320" fill="#f04349"/><path d="M330 80C360 180 330 300 350 400H424C400 300 436 180 420 80Z" fill="#dc383f"/><path d="M548 80C520 180 560 300 540 400H600C590 300 600 180 590 80Z" fill="#dc383f"/><path d="M284 326L318 176H348L314 326ZM350 326L402 176H432L380 326ZM420 326L494 176H526L452 326ZM494 326L594 186H628L528 326Z" fill="#fff"/></g><rect x="206" y="104" width="16" height="400" fill="#1d3a4d"/><rect x="206" y="104" width="5" height="400" fill="#5b8099"/><circle cx="214" cy="100" r="13" fill="#2f5570"/><text ${FT} x="250" y="452" font-size="44" fill="#2f5570">lodos</text>`};
+const cover=id=>`<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[id]()}</svg>`;
+const at=e=>e.target.closest('[data-i]');
+const press=(el,i)=>[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+
+/* ---------- işler ---------- */
+$('hizmet').innerHTML=['Tümü',...HIZMET.map(h=>h[0])].map((h,i)=>`<button type="button" data-i="${i}">${h}</button>`).join('');
+const draw=i=>{
+  press($('hizmet'),i);
+  const h=i&&HIZMET[i-1][0].toLocaleLowerCase('tr');
+  $('grid').innerHTML=IS.filter(p=>!h||p.hiz.includes(h)).map(p=>`<button type="button" class="card" data-id="${p.id}" aria-haspopup="dialog"><span class="cover">${cover(p.id)}</span><b>${p.ad}</b><span class="t">${p.t}</span></button>`).join('');
+};
+$('hizmet').addEventListener('click',e=>{const p=at(e);if(p)draw(+p.dataset.i)});
+$('grid').addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c)return;
+  const p=IS.find(x=>x.id===c.dataset.id);
+  $('dlgb').innerHTML=`<div class="cover">${cover(p.id).replace(/id="(vp|ms|fl)"/g,'id="$1d"').replace(/url\(#(vp|ms|fl)\)/g,'url(#$1d)')}</div><div class="txt"><header><h3 id="dlgh">${p.ad}</h3><p>${p.t}</p></header><div><h4>Başlangıç</h4><p>${p.a}</p></div><div><h4>Fikir</h4><p>${p.f}</p></div><p><b>Yapılan iş:</b> ${p.hiz.join(', ')}</p></div>`;
+  $('dlg').showModal();$('dlg').scrollTop=0;
+});
+$('kapat').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+draw(0);
+
+/* ---------- hizmetler ---------- */
+$('svc').innerHTML=HIZMET.map(h=>`<li><h3>${h[0]}</h3><div><p>${h[1]}</p><p class="small">${h[2]}</p></div></li>`).join('');
+
+/* ---------- nasıl çalışıyoruz ---------- */
+$('states').innerHTML=DURUM.map((d,i)=>`<button type="button" data-i="${i}">${d[0]}</button>`).join('');
+let ilk=0;
+const go=i=>{
+  const [,o,t]=DURUM[i],ad=o.map(j=>HIZMET[j][0]);ilk=o[0];
+  press($('states'),i);
+  $('ilk').textContent=`Önce ${ad[0].toLocaleLowerCase('tr')}`;
+  $('neden').textContent=t;
+  $('bars').setAttribute('aria-label',`Ağırlık sırası: ${ad.join(', ')}`);
+  $('bars').innerHTML=ad.map((a,n)=>`<div><span>${a}</span><i style="--v:${[100,66,48,34,22][n]}%"></i></div>`).join('');
+};
+go(2);
+$('states').addEventListener('click',e=>{const p=at(e);if(p)go(+p.dataset.i)});
+$('konus').addEventListener('click',()=>{$('konu').selectedIndex=ilk});
+
+/* ---------- iletişim ---------- */
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('msg').textContent=`Merhaba, ben ${$('ad').value.trim()}.\nMarkamın adı ${$('marka').value.trim()}. ${$('konu').value} konusunda konuşmak istiyorum.\nBana ${$('ulasim').value.trim()} üzerinden ulaşabilirsiniz.`;
+  $('copy').textContent='Metni kopyala';$('out').hidden=false;$('out').scrollIntoView({block:'nearest'});
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Kopyalandı'}
+  catch{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Metin seçildi, Ctrl+C ile kopyalayın'}
+});
+
+/* ---------- menü ---------- */
+const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Kapat':'Menü'};
+$('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('open')));
+$('links').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+}
+</script>
+</body>
+</html>
